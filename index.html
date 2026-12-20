@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1311">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="方块俱乐部 BLOCK ROOM：五种玩法的现代俄罗斯方块。经典无尽、40行竞速、限时冲分、禅意模式与每日挑战，支持触控、键盘与离线安装。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="方块俱乐部">
+  <meta name="format-detection" content="telephone=no">
+  <title>方块俱乐部 BLOCK ROOM · 把每一块，放对位置</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.7 5.8a9 9 0 0 1 0 12.4"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 9l5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.9 2c-1.1.7-1.5 1.2-1.5 2.5M12 17h.01"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14M8 5h.01M16 5h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 13.5-4.5L20 8M20 4v4h-4M20 14a8 8 0 0 1-13.5 4.5L4 16M4 20v-4h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></symbol>
+  </svg>
+
+  <div id="app">
+    <!-- ─────────────────────────────  LOBBY  ───────────────────────────── -->
+    <div id="homeView" class="view home-view">
+      <header class="site-header">
+        <button class="brand" type="button" data-home-top aria-label="方块俱乐部首页">
+          <span class="brand-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-words"><strong>BLOCK ROOM</strong><small>方块俱乐部</small></span>
+        </button>
+        <nav class="main-nav" aria-label="主导航">
+          <button type="button" data-scroll="modes">玩法</button>
+          <button type="button" data-scroll="records">战绩</button>
+          <button type="button" data-open="guide">操作图鉴</button>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn" type="button" data-action="toggle-sound" aria-label="切换音效" aria-pressed="true">
+            <svg class="icon icon-on"><use href="#i-sound"/></svg><svg class="icon icon-off"><use href="#i-mute"/></svg>
+          </button>
+          <button class="icon-btn desktop-only-flex" type="button" data-open="guide" aria-label="操作说明">
+            <svg class="icon"><use href="#i-help"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-open="settings" aria-label="设置">
+            <svg class="icon"><use href="#i-settings"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <section class="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> PLAY EVERY DAY <span class="eyebrow-slash">/</span> 随时来一局</div>
+            <h1 id="heroTitle">把每一块，<br><span class="hl">放对位置。</span></h1>
+            <p class="hero-lead">熟悉的下落，不重样的节奏。五种玩法、现代旋转手感、离线安装——统统装进一个网页。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-large" id="heroPlay" type="button">
+                <span>开始今日挑战</span><svg class="icon"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="btn btn-ghost btn-large" type="button" data-scroll="modes">
+                挑一种玩法 <svg class="icon"><use href="#i-arrow-down"/></svg>
+              </button>
+            </div>
+            <ul class="hero-notes" aria-label="产品特点">
+              <li><svg class="icon"><use href="#i-check"/></svg>无需下载</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>无需注册</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>可安装离线玩</li>
+            </ul>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <span class="art-aura"></span>
+            <div class="art-plus plus-a">+</div>
+            <div class="art-plus plus-b">+</div>
+            <div class="hero-card">
+              <div class="hero-card-top">
+                <span><i></i> ARCADE / 001</span>
+                <span class="hero-card-signal"><b></b><b></b><b></b></span>
+              </div>
+              <div class="hero-board-wrap">
+                <canvas id="heroBoard"></canvas>
+                <div class="art-badge"><svg class="icon"><use href="#i-rotate"/></svg><span>SRS<small>顺滑旋转</small></span></div>
+              </div>
+              <div class="hero-card-bottom">
+                <span>FIND YOUR FLOW</span>
+                <div class="mini-tiles"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="float-sticker sticker-hold">
+              <span class="sticker-tag">HOLD</span>
+              <strong>留住好牌</strong>
+              <small>一次换位，更多可能</small>
+            </div>
+            <div class="float-sticker sticker-combo">
+              <span class="combo-spark"><svg class="icon"><use href="#i-spark"/></svg></span>
+              <div><strong>TETRIS!</strong><small>一次四行，漂亮。</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section modes-section" id="modes" aria-labelledby="modesTitle">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">CHOOSE YOUR TEMPO</span>
+              <h2 id="modesTitle">今天，想怎么消？</h2>
+            </div>
+            <p>五种玩法，同一套顺手操作。每张成绩卡都会记住你的个人最佳。</p>
+          </div>
+
+          <div class="mode-grid">
+            <button class="mode-card mode-marathon" type="button" data-mode="marathon" aria-label="开始经典无尽">
+              <div class="mode-head"><span class="mode-no">01 / ENDLESS</span><span class="mode-pill">经典</span></div>
+              <div class="mode-graphic" aria-hidden="true"><span class="graphic-infinity">∞</span><span class="float-tile ft-a"></span><span class="float-tile ft-b"></span><span class="float-tile ft-c"></span></div>
+              <div class="mode-info">
+                <h3>经典无尽</h3>
+                <p>越叠越快，直到封顶。每一局，都是新纪录的起点。</p>
+              </div>
+              <div class="mode-bottom"><span class="mode-best-label">个人最佳 <strong data-best="marathon">—</strong></span><span class="mode-go"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+
+            <button class="mode-card mode-sprint" type="button" data-mode="sprint" aria-label="开始40行竞速">
+              <div class="mode-head"><span class="mode-no">02 / SPRINT</span><span class="mode-pill">竞速</span></div>
+              <div class="mode-graphic" aria-hidden="true"><span class="graphic-big">40</span><span class="graphic-unit">LINES</span></div>
+              <div class="mode-info">
+                <h3>40行竞速</h3>
+                <p>争分夺秒，清掉 40 行。</p>
+              </div>
+              <div class="mode-bottom"><span class="mode-best-label">最佳用时 <strong data-best="sprint">—</strong></span><span class="mode-go"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+
+            <button class="mode-card mode-time" type="button" data-mode="time" aria-label="开始限时冲分">
+              <div class="mode-head"><span class="mode-no">03 / TIME ATTACK</span><span class="mode-pill">限时</span></div>
+              <div class="mode-graphic" aria-hidden="true"><span class="graphic-timer">02<small>:</small>00</span><span class="graphic-unit">MINUTES</span></div>
+              <div class="mode-info">
+                <h3>限时冲分</h3>
+                <p>120 秒，把每一秒都变成分数。</p>
+              </div>
+              <div class="mode-bottom"><span class="mode-best-label">最高分数 <strong data-best="time">—</strong></span><span class="mode-go"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+
+            <button class="mode-card mode-zen" type="button" data-mode="zen" aria-label="开始禅意模式">
+              <div class="mode-head"><span class="mode-no">04 / ZEN</span><span class="mode-pill">舒缓</span></div>
+              <div class="mode-graphic" aria-hidden="true"><span class="zen-ring ring-one"></span><span class="zen-ring ring-two"></span><span class="zen-leaf">慢<small>SLOW</small></span></div>
+              <div class="mode-info">
+                <h3>禅意模式</h3>
+                <p>不加速，也不会出局。方块慢慢落，思绪慢慢放。</p>
+              </div>
+              <div class="mode-bottom"><span class="mode-best-label">最多消行 <strong data-best="zen">—</strong></span><span class="mode-go"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+
+            <button class="mode-card mode-daily" type="button" data-mode="daily" aria-label="开始每日挑战">
+              <div class="mode-head"><span class="mode-no">05 / DAILY</span><span class="mode-pill mode-pill-light">每天刷新</span></div>
+              <div class="mode-graphic" aria-hidden="true">
+                <div class="cal-sheet"><span id="calMonth">12月</span><strong id="calDay">20</strong><i></i></div>
+                <span class="cal-shadow"></span>
+              </div>
+              <div class="mode-info">
+                <h3>每日挑战</h3>
+                <p>每天同一套方块序列，两分钟刷新今日最佳。</p>
+              </div>
+              <div class="mode-bottom"><span class="mode-best-label">今日最佳 <strong data-best="daily">—</strong></span><span class="mode-go"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="feature-band" aria-label="手感细节">
+          <div class="feature-item"><span class="feature-no">A</span><div><strong>7-BAG 公平随机</strong><p>每七块，七种不重样。</p></div></div>
+          <div class="feature-item"><span class="feature-no">B</span><div><strong>SRS 旋转 + 踢墙</strong><p>贴墙、贴地，也能灵活转身。</p></div></div>
+          <div class="feature-item"><span class="feature-no">C</span><div><strong>暂存与五块预告</strong><p>把好牌留到最需要的时刻。</p></div></div>
+          <div class="feature-item"><span class="feature-no">D</span><div><strong>触控 · 键盘 · 手势</strong><p>手机、平板、电脑都顺手。</p></div></div>
+        </section>
+
+        <section class="section records-section" id="records" aria-labelledby="recordsTitle">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">YOUR RUNS, YOUR ROOM</span>
+              <h2 id="recordsTitle">我的战绩</h2>
+            </div>
+            <p>所有记录只保存在当前浏览器里，不上传，不排名。你的节奏，自己知道就好。</p>
+          </div>
+
+          <div class="totals-grid">
+            <div class="total-card"><span>累计对局</span><strong id="recordTotalRuns">0</strong><small>RUNS</small></div>
+            <div class="total-card"><span>累计消行</span><strong id="recordTotalLines">0</strong><small>LINES</small></div>
+            <div class="total-card"><span>落下方块</span><strong id="recordTotalPieces">0</strong><small>PIECES</small></div>
+            <div class="total-card"><span>游玩时长</span><strong id="recordTotalTime">0 分钟</strong><small>TIME IN FLOW</small></div>
+          </div>
+
+          <div class="records-panel">
+            <div class="record-board">
+              <div class="record-board-head"><span>玩法</span><span>个人最佳</span></div>
+              <div id="recordModes"></div>
+            </div>
+            <div class="recent-board">
+              <div class="recent-head"><strong>最近对局</strong><span>本机记录</span></div>
+              <div id="recentWrap"><ol id="recentList"></ol></div>
+            </div>
+          </div>
+          <div class="records-foot">
+            <span>换设备、清除站点数据或使用无痕浏览，记录不会跟着走。</span>
+            <button class="text-danger" id="clearRecordsBtn" type="button">清空本机记录</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="brand-tiles small" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <div><strong>BLOCK ROOM</strong><small>方块俱乐部 · 把每一块，放对位置。</small></div>
+        </div>
+        <p>无需账号 <span>·</span> 无广告 <span>·</span> 数据仅存本机</p>
+      </footer>
+    </div>
+
+    <!-- ─────────────────────────────  GAME  ───────────────────────────── -->
+    <section id="gameView" class="view game-view" data-mode="marathon" hidden aria-label="游戏进行中">
+      <header class="game-topbar">
+        <button class="icon-btn" id="gameTopBack" type="button" aria-label="返回大厅">
+          <svg class="icon"><use href="#i-back"/></svg>
+        </button>
+        <div class="game-mode-id">
+          <span class="game-mode-dot"></span>
+          <div><small>NOW PLAYING</small><strong id="gameModeName">经典无尽</strong></div>
+        </div>
+        <div class="game-top-actions">
+          <button class="icon-btn" id="pauseBtn" type="button" aria-label="暂停游戏">
+            <svg class="icon" id="pauseIcon"><use href="#i-pause"/></svg>
+            <svg class="icon" id="playIcon" hidden><use href="#i-play"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-action="toggle-sound" aria-label="切换音效" aria-pressed="true">
+            <svg class="icon icon-on"><use href="#i-sound"/></svg><svg class="icon icon-off"><use href="#i-mute"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-open="settings" aria-label="设置">
+            <svg class="icon"><use href="#i-settings"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <div class="hud-bar">
+          <div class="hud-cell hud-score"><span>SCORE · 得分</span><strong data-hud="score">0</strong></div>
+          <div class="hud-objective">
+            <div class="hud-objective-row"><span id="hudObjectiveLabel">下一等级</span><strong id="hudObjectiveValue">0 / 10 行</strong></div>
+            <div class="progress-track" id="hudProgress" role="progressbar" aria-label="当前模式进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressFill"></i></div>
+          </div>
+          <div class="hud-cell hud-timer"><span id="hudTimerLabel">TIME · 用时</span><strong data-hud="time">00:00</strong></div>
+        </div>
+
+        <div class="play-grid">
+          <aside class="rail rail-left" aria-label="暂存与统计">
+            <button class="panel-card hold-card" id="holdBtn" type="button" aria-label="暂存当前方块">
+              <span class="panel-title">暂存 <kbd>C</kbd></span>
+              <canvas id="holdCanvas" aria-hidden="true"></canvas>
+              <span class="hold-state" id="holdState">点击暂存</span>
+            </button>
+            <div class="rail-minis">
+              <div><span>LEVEL</span><strong data-hud="level">1</strong></div>
+              <div><span>LINES</span><strong data-hud="lines">0</strong></div>
+            </div>
+          </aside>
+
+          <div class="board-column">
+            <div class="board-frame" id="boardFrame">
+              <canvas id="boardCanvas" tabindex="0" aria-label="俄罗斯方块棋盘，可使用触屏按钮或键盘操作">当前浏览器需要支持 Canvas 才能运行游戏。</canvas>
+              <div class="callout" id="callout" aria-hidden="true"></div>
+              <div class="board-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+                <span class="ov-kicker" id="ovKicker">PAUSED</span>
+                <h2 id="ovTitle">先喘口气。</h2>
+                <p id="ovText">方块会等你回来。</p>
+                <button class="btn btn-accent btn-block" id="ovPrimary" type="button">继续游戏</button>
+                <button class="btn btn-board btn-block" id="ovRestart" type="button">重新开始</button>
+                <button class="ov-exit" id="ovExit" type="button">退出本局</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="rail rail-right" aria-label="预告与最佳成绩">
+            <div class="panel-card next-card">
+              <span class="panel-title">接下来 <small>NEXT</small></span>
+              <canvas id="nextCanvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="rail-best"><span>本机最佳</span><strong id="gameBest">—</strong></div>
+          </aside>
+        </div>
+
+        <div class="controls-area">
+          <div class="desktop-controls-hint" aria-hidden="true">
+            <span><kbd>←</kbd><kbd>→</kbd> 移动</span>
+            <span><kbd>↓</kbd> 软降</span>
+            <span><kbd>↑</kbd><kbd>X</kbd> 顺转</span>
+            <span><kbd>Z</kbd> 逆转</span>
+            <span><kbd>Space</kbd> 瞬降</span>
+            <span><kbd>C</kbd> 暂存</span>
+            <span><kbd>P</kbd> 暂停</span>
+          </div>
+          <nav class="pad" id="pad" aria-label="触屏游戏按键">
+            <button class="pad-key pad-arrow" type="button" data-act="left" aria-label="左移"><span class="pad-glyph">◀</span><span class="pad-label">左移</span></button>
+            <button class="pad-key pad-arrow" type="button" data-act="right" aria-label="右移"><span class="pad-glyph">▶</span><span class="pad-label">右移</span></button>
+            <button class="pad-key pad-soft" type="button" data-act="down" aria-label="软降，长按连续下降"><span class="pad-glyph">▼</span><span class="pad-label">软降</span></button>
+            <button class="pad-key pad-rotate" type="button" data-act="ccw" aria-label="逆时针旋转"><span class="pad-glyph">↺</span><span class="pad-label">逆转</span></button>
+            <button class="pad-key pad-rotate" type="button" data-act="cw" aria-label="顺时针旋转"><span class="pad-glyph">↻</span><span class="pad-label">顺转</span></button>
+            <button class="pad-key pad-drop" type="button" data-act="drop" aria-label="瞬降到底"><span class="pad-glyph">⤓</span><span class="pad-label">瞬降</span></button>
+          </nav>
+          <p class="gesture-hint">棋盘上轻点旋转 · 横滑移动 · 下滑软降 · 上滑暂存</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ─────────────────────────────  MODALS  ───────────────────────────── -->
+    <div class="modal-layer" id="guideModal" hidden>
+      <div class="modal-backdrop" data-close="guideModal"></div>
+      <section class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <header class="modal-head">
+          <div><span class="section-kicker">FIELD GUIDE</span><h2 id="guideTitle">玩法与操作图鉴</h2></div>
+          <button class="icon-btn" type="button" data-close="guideModal" aria-label="关闭玩法说明"><svg class="icon"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="modal-body guide-body">
+          <section>
+            <h3><span>01</span> 五种节奏</h3>
+            <div class="mode-notes">
+              <div><strong class="tag-lime">经典无尽</strong><p>从第 1 级慢慢加速，每消 10 行升 1 级；堆到出生点被占即结束。拼的是稳和远。</p></div>
+              <div><strong class="tag-coral">40行竞速</strong><p>计时从开局立刻开始。清掉 40 行即完赛，只比较完赛用时；中途封顶则本局不计最佳用时。</p></div>
+              <div><strong class="tag-sky">限时冲分</strong><p>倒计时 2:00，时间一到立即结算。消行、连击、T-Spin、完美清除都能加分。</p></div>
+              <div><strong class="tag-cream">禅意模式</strong><p>速度固定在轻松的 1 级，不会出局。若下一块没有出生空间，会自动回收最底部四行腾出位置，不加速也不计保护消行。</p></div>
+              <div><strong class="tag-violet">每日挑战</strong><p>按本地日期生成一套所有玩家相同的方块序列，限时 2:00 冲分。可以反复挑战，刷新今天的最高分；跨天自动开启新题。</p></div>
+            </div>
+          </section>
+          <section>
+            <h3><span>02</span> 键盘与触屏</h3>
+            <div class="control-table">
+              <div class="control-row control-head"><span>动作</span><span>键盘</span><span>触屏</span></div>
+              <div class="control-row"><span>左 / 右移动</span><span><kbd>←</kbd> <kbd>→</kbd></span><span>底部方向键，棋盘左右滑</span></div>
+              <div class="control-row"><span>软降（每格 +1）</span><span><kbd>↓</kbd></span><span>长按「软降」，或棋盘下滑</span></div>
+              <div class="control-row"><span>瞬降（每格 +2）</span><span><kbd>Space</kbd></span><span>底部「瞬降」，或棋盘快速下滑</span></div>
+              <div class="control-row"><span>顺 / 逆时针旋转</span><span><kbd>↑</kbd> 或 <kbd>X</kbd> / <kbd>Z</kbd></span><span>轻点棋盘顺转；底部「顺转 / 逆转」</span></div>
+              <div class="control-row"><span>暂存 / 换位</span><span><kbd>C</kbd></span><span>点「暂存」卡片；棋盘快速上滑</span></div>
+              <div class="control-row"><span>暂停 / 继续</span><span><kbd>P</kbd> 或 <kbd>Esc</kbd></span><span>右上角暂停按钮</span></div>
+            </div>
+            <p class="guide-note">每块落地后还可在 0.5 秒内微调，最多刷新 15 次锁定延迟；同一块每次落地只能暂存一次。关闭页面或切到后台会暂停本局。</p>
+          </section>
+          <section>
+            <h3><span>03</span> 怎么拿高分</h3>
+            <div class="score-grid">
+              <div><span>消行</span><strong>100 / 300 / 500 / 800</strong><em>单行 / 双行 / 三行 / 四行，再乘当前等级</em></div>
+              <div><span>T-Spin</span><strong>最高 1600</strong><em>用 T 旋转卡入；完整三面着壁更高，Mini 较低</em></div>
+              <div><span>Back-to-Back</span><strong>× 1.5</strong><em>连续做出四行或带消行的完整 T-Spin</em></div>
+              <div><span>连击 Combo</span><strong>+50 × 连击 × 等级</strong><em>连续每块都消行，奖励逐次递增</em></div>
+              <div><span>完美清除</span><strong>最高 +2000</strong><em>消行后棋盘清空，另有等级奖励；同时有助冲击纪录</em></div>
+              <div><span>最快变快</span><strong>0.86× / 级</strong><em>每 10 行升级，落速最低 65 毫秒/格；禅意固定 1050 毫秒/格</em></div>
+            </div>
+            <p class="guide-note">得分均按落子前的等级结算。结算面板会记录用时、消行、最高连击、T-Spin 次数与方块数；所有最佳只存在本机。</p>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer" id="settingsModal" hidden>
+      <div class="modal-backdrop" data-close="settingsModal"></div>
+      <section class="modal-card modal-narrow" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <header class="modal-head">
+          <div><span class="section-kicker">MAKE IT YOURS</span><h2 id="settingsTitle">手感设置</h2></div>
+          <button class="icon-btn" type="button" data-close="settingsModal" aria-label="关闭设置"><svg class="icon"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="modal-body">
+          <label class="switch-row">
+            <span><strong>幽灵落点</strong><small>用半透明轮廓显示当前方块将落到哪里。</small></span>
+            <input type="checkbox" id="setGhost"><i class="switch-track" aria-hidden="true"></i>
+          </label>
+          <label class="switch-row">
+            <span><strong>棋盘网格</strong><small>显示淡淡的 10 × 20 参考线。</small></span>
+            <input type="checkbox" id="setGrid"><i class="switch-track" aria-hidden="true"></i>
+          </label>
+          <label class="switch-row">
+            <span><strong>游戏音效</strong><small>使用浏览器合成的短音，无需下载音频。首次操作后生效。</small></span>
+            <input type="checkbox" id="setSound"><i class="switch-track" aria-hidden="true"></i>
+          </label>
+          <label class="switch-row">
+            <span><strong>触感反馈</strong><small>支持振动的设备上，在落地、消行时轻振一下。</small></span>
+            <input type="checkbox" id="setVibration"><i class="switch-track" aria-hidden="true"></i>
+          </label>
+          <p class="settings-foot">设置会自动保存在本机，并立即对当前对局生效。iPhone Safari 按系统设定处理振动，可能没有触感。</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer" id="confirmModal" hidden>
+      <div class="modal-backdrop" data-close="confirmModal"></div>
+      <section class="modal-card modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <span class="confirm-icon"><svg class="icon"><use href="#i-help"/></svg></span>
+        <h2 id="confirmTitle">清空全部战绩？</h2>
+        <p>五种玩法的最佳成绩、累计数据和最近对局都会从本机移除，设置会保留。这个动作没有办法撤销。</p>
+        <div class="confirm-actions">
+          <button class="btn btn-board" id="confirmCancel" type="button">保留记录</button>
+          <button class="btn btn-danger" id="confirmClear" type="button">确认清空</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-layer result-layer" id="resultModal" hidden>
+      <div class="modal-backdrop"></div>
+      <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <span class="result-orbit orbit-a" aria-hidden="true"></span>
+        <span class="result-orbit orbit-b" aria-hidden="true"></span>
+        <span class="result-kicker" id="resultKicker">RUN COMPLETE</span>
+        <h2 id="resultTitle">干得漂亮。</h2>
+        <p class="result-mode" id="resultMode">40行竞速</p>
+        <div class="result-hero">
+          <span id="resultMetricLabel">完赛用时</span>
+          <strong id="resultMetric">00:00.00</strong>
+          <em id="resultBadge" hidden>新纪录</em>
+        </div>
+        <div class="result-stats" id="resultStats"></div>
+        <p class="result-note" id="resultNote"></p>
+        <div class="result-actions">
+          <button class="btn btn-accent" id="resultAgain" type="button"><span>再来一局</span><svg class="icon"><use href="#i-rotate"/></svg></button>
+          <button class="btn btn-result-ghost" id="resultHome" type="button">返回大厅</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

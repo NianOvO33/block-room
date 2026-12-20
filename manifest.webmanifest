@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "方块俱乐部 BLOCK ROOM",
+  "short_name": "方块俱乐部",
+  "description": "五种玩法的现代俄罗斯方块：经典无尽、40 行竞速、限时冲分、禅意模式与每日挑战。支持触控、键盘与离线游玩。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1110",
+  "theme_color": "#0e1311",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
